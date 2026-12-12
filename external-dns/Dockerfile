@@ -2,11 +2,13 @@
 
 FROM golang:1.26-alpine AS builder
 
+ARG EXTERNAL_DNS_VERSION=v0.0.33
+
 WORKDIR /
 
 RUN apk add --no-cache git make bash
 
-RUN git clone --depth 1 https://github.com/teapotovh/external-dns
+RUN git clone --depth 1 --branch ${EXTERNAL_DNS_VERSION} https://github.com/teapotovh/external-dns
 
 RUN cd external-dns && make build.amd64
 
