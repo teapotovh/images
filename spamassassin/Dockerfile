@@ -36,7 +36,12 @@ RUN apk add --no-cache \
     curl \
     xz \
     libstdc++ \
-    libgcc
+    libgcc \
+    razor \
+    py3-pip
+
+# Install the Pyzor client
+RUN pip install --no-cache-dir --break-system-packages pyzor
 
 COPY --from=builder /dest/usr /usr
 
